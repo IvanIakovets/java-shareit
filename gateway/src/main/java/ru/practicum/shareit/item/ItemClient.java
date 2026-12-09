@@ -8,8 +8,8 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 import ru.practicum.shareit.client.BaseClient;
-import ru.practicum.shareit.item.dto.CommentRequestDto;
-import ru.practicum.shareit.item.dto.ItemRequestDto;
+import ru.practicum.shareit.item.dto.CommentGatewayRequestDto;
+import ru.practicum.shareit.item.dto.ItemGatewayRequestDto;
 
 import java.util.Map;
 
@@ -52,17 +52,17 @@ public class ItemClient extends BaseClient {
     }
 
     // POST /items
-    public ResponseEntity<Object> createItem(long userId, ItemRequestDto requestDto) {
+    public ResponseEntity<Object> createItem(long userId, ItemGatewayRequestDto requestDto) {
         return post("", userId, requestDto);
     }
 
     // PATCH /items/{itemId}
-    public ResponseEntity<Object> updateItem(long userId, Long itemId, ItemRequestDto requestDto) {
+    public ResponseEntity<Object> updateItem(long userId, Long itemId, ItemGatewayRequestDto requestDto) {
         return patch("/" + itemId, userId, requestDto);
     }
 
     // POST /items/{itemId}/comment
-    public ResponseEntity<Object> addComment(long userId, Long itemId, CommentRequestDto requestDto) {
+    public ResponseEntity<Object> addComment(long userId, Long itemId, CommentGatewayRequestDto requestDto) {
         return post("/" + itemId + "/comment", userId, requestDto);
     }
 }

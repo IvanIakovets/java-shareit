@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class CommentRequestDto {
+public class CommentGatewayRequestDto {
     @NotBlank(message = "Текст отзыва не может быть пустым")
     private String text;
 }

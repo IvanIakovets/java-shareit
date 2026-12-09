@@ -1,14 +1,13 @@
 package ru.practicum.shareit.user;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.user.dto.UserRequestDto;
-import ru.practicum.shareit.validation.ValidationGroups;
+import ru.practicum.shareit.user.dto.UserGatewayRequestDto;
+import ru.practicum.shareit.validation.ValidationGatewayGroups;
 
 @Slf4j
 @RestController
@@ -20,7 +19,7 @@ public class UserController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Object> create(
-            @Validated(ValidationGroups.Create.class) @RequestBody UserRequestDto requestDto) {
+            @Validated(ValidationGatewayGroups.Create.class) @RequestBody UserGatewayRequestDto requestDto) {
         log.info("Gateway: POST /users - создание пользователя с email: {}", requestDto.getEmail());
         return userClient.createUser(requestDto);
     }
@@ -40,7 +39,7 @@ public class UserController {
     @PatchMapping("/{userId}")
     public ResponseEntity<Object> update(
             @PathVariable Long userId,
-            @Validated(ValidationGroups.Update.class) @RequestBody UserRequestDto requestDto) {
+            @Validated(ValidationGatewayGroups.Update.class) @RequestBody UserGatewayRequestDto requestDto) {
         log.info("Gateway: PATCH /users/{} - обновление пользователя", userId);
         return userClient.updateUser(userId, requestDto);
     }

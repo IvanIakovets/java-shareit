@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ItemRequestDto {
+public class ItemGatewayRequestDto {
     private Long id;
 
     @NotBlank(message = "Описание запроса не может быть пустым")

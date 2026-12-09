@@ -8,7 +8,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 import ru.practicum.shareit.client.BaseClient;
-import ru.practicum.shareit.request.dto.ItemRequestDto;
+import ru.practicum.shareit.request.dto.ItemGatewayRequestDto;
 
 import java.util.Map;
 
@@ -27,7 +27,7 @@ public class ItemRequestClient extends BaseClient {
     }
 
     // POST /requests
-    public ResponseEntity<Object> createRequest(long userId, ItemRequestDto requestDto) {
+    public ResponseEntity<Object> createRequest(long userId, ItemGatewayRequestDto requestDto) {
         return post("", userId, requestDto);
     }
 

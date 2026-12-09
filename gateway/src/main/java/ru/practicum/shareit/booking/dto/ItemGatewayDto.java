@@ -1,12 +1,13 @@
-package ru.practicum.shareit.user.dto;
+package ru.practicum.shareit.booking.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
-public class UserResponseDto {
+@NoArgsConstructor
+public class ItemGatewayDto {
     private Long id;
     private String name;
-    private String email;
 }

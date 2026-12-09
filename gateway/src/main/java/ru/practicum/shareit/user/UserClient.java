@@ -8,7 +8,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 import ru.practicum.shareit.client.BaseClient;
-import ru.practicum.shareit.user.dto.UserRequestDto;
+import ru.practicum.shareit.user.dto.UserGatewayRequestDto;
 
 @Service
 public class UserClient extends BaseClient {
@@ -35,12 +35,12 @@ public class UserClient extends BaseClient {
     }
 
     // POST /users
-    public ResponseEntity<Object> createUser(UserRequestDto requestDto) {
+    public ResponseEntity<Object> createUser(UserGatewayRequestDto requestDto) {
         return post("", requestDto);
     }
 
     // PATCH /users/{userId}
-    public ResponseEntity<Object> updateUser(long userId, UserRequestDto requestDto) {
+    public ResponseEntity<Object> updateUser(long userId, UserGatewayRequestDto requestDto) {
         return patch("/" + userId, requestDto);
     }
 

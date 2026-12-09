@@ -10,7 +10,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 
-import ru.practicum.shareit.booking.dto.BookingRequestDto;
+import ru.practicum.shareit.booking.dto.BookingGatewayRequestDto;
 import ru.practicum.shareit.client.BaseClient;
 
 @Service
@@ -48,7 +48,7 @@ public class BookingClient extends BaseClient {
     }
 
     // POST /bookings
-    public ResponseEntity<Object> createBooking(long userId, BookingRequestDto requestDto) {
+    public ResponseEntity<Object> createBooking(long userId, BookingGatewayRequestDto requestDto) {
         return post("", userId, requestDto);
     }
 

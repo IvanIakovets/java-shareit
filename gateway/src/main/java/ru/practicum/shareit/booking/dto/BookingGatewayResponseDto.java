@@ -10,11 +10,11 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class BookingResponseDto {
+public class BookingGatewayResponseDto {
     private Long id;
     private LocalDateTime start;
     private LocalDateTime end;
     private BookingStatus status;
-    private BookerDto booker;
-    private ItemDto item;
+    private BookerGatewayDto booker;
+    private ItemGatewayDto item;
 }

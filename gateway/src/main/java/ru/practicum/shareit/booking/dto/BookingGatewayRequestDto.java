@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class BookingRequestDto {
+public class BookingGatewayRequestDto {
     @NotNull(message = "ID вещи не может быть пустым")
     private Long itemId;
 

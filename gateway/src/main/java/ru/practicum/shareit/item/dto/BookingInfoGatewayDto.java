@@ -7,9 +7,9 @@ import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
-public class CommentResponseDto {
+public class BookingInfoGatewayDto {
     private Long id;
-    private String text;
-    private String authorName;
-    private LocalDateTime created;
+    private Long bookerId;
+    private LocalDateTime startDate;
+    private LocalDateTime endDate;
 }

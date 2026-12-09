@@ -6,20 +6,20 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.booking.dto.BookingRequestDto;
+import ru.practicum.shareit.booking.dto.BookingGatewayRequestDto;
 
 @Slf4j
 @RestController
 @RequestMapping(path = "/bookings")
 @RequiredArgsConstructor
-public class BookingController {
+public class BookingGatewayController {
     private final BookingClient bookingClient;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Object> create(
             @RequestHeader("X-Sharer-User-Id") Long userId,
-            @Valid @RequestBody BookingRequestDto requestDto) {
+            @Valid @RequestBody BookingGatewayRequestDto requestDto) {
         log.info("Gateway: POST /bookings - создание бронирования пользователем: {}", userId);
         return bookingClient.createBooking(userId, requestDto);
     }

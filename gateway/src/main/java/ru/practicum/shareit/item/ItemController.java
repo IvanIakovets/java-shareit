@@ -7,9 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.item.dto.CommentRequestDto;
-import ru.practicum.shareit.item.dto.ItemRequestDto;
-import ru.practicum.shareit.validation.ValidationGroups;
+import ru.practicum.shareit.item.dto.CommentGatewayRequestDto;
+import ru.practicum.shareit.item.dto.ItemGatewayRequestDto;
+import ru.practicum.shareit.validation.ValidationGatewayGroups;
 
 @Slf4j
 @RestController
@@ -22,7 +22,7 @@ public class ItemController {
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Object> create(
             @RequestHeader("X-Sharer-User-Id") Long userId,
-            @Validated(ValidationGroups.Create.class) @RequestBody ItemRequestDto requestDto) {
+            @Validated(ValidationGatewayGroups.Create.class) @RequestBody ItemGatewayRequestDto requestDto) {
         log.info("Gateway: POST /items - создание вещи пользователем: {}", userId);
         return itemClient.createItem(userId, requestDto);
     }
@@ -31,7 +31,7 @@ public class ItemController {
     public ResponseEntity<Object> update(
             @RequestHeader("X-Sharer-User-Id") Long userId,
             @PathVariable Long itemId,
-            @RequestBody ItemRequestDto requestDto) {
+            @RequestBody ItemGatewayRequestDto requestDto) {
         log.info("Gateway: PATCH /items/{} - обновление вещи пользователем: {}", itemId, userId);
         return itemClient.updateItem(userId, itemId, requestDto);
     }
@@ -67,7 +67,7 @@ public class ItemController {
     public ResponseEntity<Object> addComment(
             @RequestHeader("X-Sharer-User-Id") Long userId,
             @PathVariable Long itemId,
-            @Valid @RequestBody CommentRequestDto commentDto) {
+            @Valid @RequestBody CommentGatewayRequestDto commentDto) {
         log.info("Gateway: POST /items/{}/comment - добавление комментария пользователем: {}", itemId, userId);
         return itemClient.addComment(userId, itemId, commentDto);
     }

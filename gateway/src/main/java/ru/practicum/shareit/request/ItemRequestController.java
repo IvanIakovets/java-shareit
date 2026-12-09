@@ -6,7 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.request.dto.ItemRequestDto;
+import ru.practicum.shareit.request.dto.ItemGatewayRequestDto;
 
 @Slf4j
 @RestController
@@ -19,7 +19,7 @@ public class ItemRequestController {
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Object> create(
             @RequestHeader("X-Sharer-User-Id") Long userId,
-            @Valid @RequestBody ItemRequestDto requestDto) {
+            @Valid @RequestBody ItemGatewayRequestDto requestDto) {
         log.info("Gateway: POST /requests - создание запроса вещи пользователем: {}", userId);
         return requestClient.createRequest(userId, requestDto);
     }
